@@ -149,8 +149,29 @@ Inside cqlsh:
 SOURCE '/path/to/casandra/schema.cql';
 ```
 
+### 5. Run the pipeline manually
 
-### 5. Start Airflow
+```bash
+python main.py
+```
+
+Expected output:
+
+```
+Fetching papers from arXiv...
+  Fetched : 50 papers
+Validating papers...
+  Valid   : 48 papers
+  Dropped : 2 papers
+Inserting into Cassandra...
+Connected to Cassandra cluster
+  Batch ID       : xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+  Ingestion Date : 2026-03-17
+  Inserted       : 48/48
+  Failed         : 0
+```
+
+### 6. Start Airflow
 
 ```bash
 docker-compose up -d
@@ -192,11 +213,6 @@ fetch → validate → store → export
 | `store` | Inserts into Cassandra |
 | `export` | Exports to Parquet |
 
----
 
 
----
 
-## License
-
-MIT
