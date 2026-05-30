@@ -5,9 +5,9 @@ class ArxivClient:
         
         self.batch_size = batch_size
 
-    def search_papers(self ,category: str):
+    def search_papers(self ,query):
         search= arxiv.Search(
-            query=f"cat:{category}",
+            query=query,
             max_results=self.batch_size,
             sort_by=arxiv.SortCriterion.SubmittedDate
         )

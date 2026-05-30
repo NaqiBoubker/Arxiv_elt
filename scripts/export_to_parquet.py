@@ -4,7 +4,9 @@ from casandra.cassandra_connection import CassandraConnection
 
 CHUNK_SIZE = 400  # rows per parquet file
 
-
+import os
+OUTPUT_DIR = "/opt/airflow/output"
+os.makedirs(OUTPUT_DIR, exist_ok=True)
 # -----------------------------
 # Normalization functions
 # -----------------------------
@@ -81,7 +83,7 @@ def export_to_parquet():
 
             df = pd.DataFrame(chunk)
 
-            file_name = f"papers_raw_part_{file_index}.parquet"
+            file_name = f"{OUTPUT_DIR}/papers_raw_part_{file_index}.parquet"
             df.to_parquet(file_name, index=False)
 
             print(f"Saved {file_name} with {len(chunk)} rows")
@@ -94,7 +96,7 @@ def export_to_parquet():
         chunk = [normalize_row(r) for r in chunk]
 
         df = pd.DataFrame(chunk)
-        file_name = f"papers_raw_part_{file_index}.parquet"
+        file_name = f"{OUTPUT_DIR}/papers_raw_part_{file_index}.parquet"
         df.to_parquet(file_name, index=False)
 
         print(f"Saved {file_name} with {len(chunk)} rows")

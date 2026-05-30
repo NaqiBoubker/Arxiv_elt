@@ -13,18 +13,13 @@ cassandra-driver>=3.25.0
 # For validating data
 pydantic>=2.2.1
 
-# Dagster (optional, for later)
-dagster>=1.5.0
-dagit>=1.5.0
 
 # Spark (for local testing / Databricks later)
 pyspark>=3.5.0
 
-# Environment variables
-python-dotenv>=1.0.0
+numpy==1.24.4
 
-# Testing
-pytest>=8.2.0
 
-#pip install pyarrow
+pyarrow==14.0.2
+
 

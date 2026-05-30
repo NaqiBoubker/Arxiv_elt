@@ -2,7 +2,7 @@
 from cassandra.cluster import Cluster
 
 class CassandraConnection:
-    def __init__(self, contact_points=['localhost'], port=9042,keyspace='arxiv'):
+    def __init__(self, contact_points=['cassandra'], port=9042,keyspace='arxiv'):
         self.contact_points = contact_points
         self.port = port
         self.keyspace = keyspace
